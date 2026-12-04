@@ -21,7 +21,10 @@
   assign kng_transit_max = settings.kng_transit_days_max | default: 4
   assign kng_return_days = settings.kng_return_days | default: 14
   assign kng_return_fees = settings.kng_return_fees | default: 'ReturnFeesCustomerResponsibility'
-  assign kng_description = product.description | replace: '<', ' <' | strip_html | strip_newlines | split: ' ' | join: ' ' | strip | truncate: 5000
+  assign kng_description = product.description | replace: '<', ' <' | strip_html | strip_newlines | split: ' ' | join: ' ' | strip | truncate: 4990
+  if kng_description == blank
+    assign kng_description = product.title | strip
+  endif
 -%}
 <script type="application/ld+json">
   {
@@ -30,9 +33,7 @@
     "@id": {{ request.origin | append: product.url | append: '#product' | json }},
     "name": {{ product.title | json }},
     "url": {{ request.origin | append: product.url | json }},
-    {%- if kng_description != blank %}
-      "description": {{ kng_description | json }},
-    {%- endif %}
+    "description": {{ kng_description | json }},
     {%- if product.vendor != blank %}
       "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
     {%- endif %}
