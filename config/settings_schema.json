@@ -1481,14 +1481,14 @@
       {
         "type": "text",
         "id": "kng_shipping_rate_locker",
-        "label": "Koszt dostawy – Paczkomat InPost (PLN)",
+        "label": "Koszt dostawy – DPD Pickup (PLN)",
         "info": "Np. 10.99. Musi zgadzać się ze stawką w Ustawieniach → Wysyłka i dostawa.",
         "default": "10.99"
       },
       {
         "type": "text",
         "id": "kng_shipping_rate_courier",
-        "label": "Koszt dostawy – kurier (PLN)",
+        "label": "Koszt dostawy – kurier DPD (PLN)",
         "info": "Np. 14.99. Zostaw puste, jeśli nie ma dostawy kurierem.",
         "default": "14.99"
       },
@@ -1501,21 +1501,27 @@
       },
       {
         "type": "number",
+        "id": "kng_handling_days_min",
+        "label": "Czas wysyłki od płatności – min. dni robocze",
+        "default": 3
+      },
+      {
+        "type": "number",
         "id": "kng_handling_days_max",
-        "label": "Czas przygotowania zamówienia – maks. dni",
-        "default": 1
+        "label": "Czas wysyłki od płatności – maks. dni robocze",
+        "default": 5
       },
       {
         "type": "number",
         "id": "kng_transit_days_min",
-        "label": "Czas dostawy – min. dni robocze",
-        "default": 2
+        "label": "Czas doręczenia przez kuriera – min. dni robocze",
+        "default": 1
       },
       {
         "type": "number",
         "id": "kng_transit_days_max",
-        "label": "Czas dostawy – maks. dni robocze",
-        "default": 4
+        "label": "Czas doręczenia przez kuriera – maks. dni robocze",
+        "default": 2
       },
       {
         "type": "header",

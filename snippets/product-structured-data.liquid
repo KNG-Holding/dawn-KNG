@@ -16,9 +16,10 @@
   assign kng_rate_courier = settings.kng_shipping_rate_courier | replace: ',', '.' | strip
   assign kng_free_from = settings.kng_free_shipping_threshold | default: 200
   assign kng_free_from_cents = kng_free_from | times: 100
-  assign kng_handling_max = settings.kng_handling_days_max | default: 1
-  assign kng_transit_min = settings.kng_transit_days_min | default: 2
-  assign kng_transit_max = settings.kng_transit_days_max | default: 4
+  assign kng_handling_min = settings.kng_handling_days_min | default: 3
+  assign kng_handling_max = settings.kng_handling_days_max | default: 5
+  assign kng_transit_min = settings.kng_transit_days_min | default: 1
+  assign kng_transit_max = settings.kng_transit_days_max | default: 2
   assign kng_return_days = settings.kng_return_days | default: 14
   assign kng_return_fees = settings.kng_return_fees | default: 'ReturnFeesCustomerResponsibility'
   assign kng_description = product.description | replace: '<', ' <' | strip_html | strip_newlines | split: ' ' | join: ' ' | strip | truncate: 4990
@@ -76,10 +77,10 @@
               {%- liquid
                 if kng_option == 1
                   assign kng_option_rate = kng_rate_locker
-                  assign kng_option_label = 'Paczkomat InPost'
+                  assign kng_option_label = 'DPD Pickup'
                 else
                   assign kng_option_rate = kng_rate_courier
-                  assign kng_option_label = 'Kurier'
+                  assign kng_option_label = 'DPD Kurier'
                 endif
                 assign kng_option_enabled = false
                 if kng_option_rate != blank
@@ -102,7 +103,7 @@
                   "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PL" },
                   "deliveryTime": {
                     "@type": "ShippingDeliveryTime",
-                    "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": {{ kng_handling_max | json }}, "unitCode": "DAY" },
+                    "handlingTime": { "@type": "QuantitativeValue", "minValue": {{ kng_handling_min | json }}, "maxValue": {{ kng_handling_max | json }}, "unitCode": "DAY" },
                     "transitTime": { "@type": "QuantitativeValue", "minValue": {{ kng_transit_min | json }}, "maxValue": {{ kng_transit_max | json }}, "unitCode": "DAY" }
                   }
                 }
