@@ -60,7 +60,7 @@
           "settings": {
             "layout": "vertical",
             "icon_1": "truck",
-            "heading_1": "Wysyłka w 2–4 dni robocze",
+            "heading_1": "Wysyłka w 3–5 dni roboczych",
             "icon_2": "none",
             "heading_2": "",
             "icon_3": "none",
@@ -72,7 +72,7 @@
           "settings": {
             "heading": "Dostawa",
             "icon": "truck",
-            "content": "<p>Zamówienia wysyłamy w ciągu <strong>2–4 dni roboczych</strong>. Dostarczamy przez InPost (Paczkomaty i kurier). Koszt dostawy zobaczysz przy składaniu zamówienia.</p><p><a href=\"/policies/shipping-policy\" title=\"Dostawa\">Szczegóły dostawy</a></p>"
+            "content": "<p>Zamówienia wysyłamy w ciągu <strong>3–5 dni roboczych</strong> od zaksięgowania płatności. Dostarczamy przez DPD: do punktu DPD Pickup (10,99 zł) lub kurierem DPD (14,99 zł). Od 200 zł dostawa jest darmowa.</p><p><a href=\"/pages/dostawa-i-platnosci\" title=\"Dostawa i płatności\">Dostawa i płatności</a></p>"
           }
         },
         "returns": {

@@ -17,8 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Szybka Wysyłka · InPost Paczkomaty/Kurier DPD",
-            "link": "/policies/shipping-policy"
+            "text": "Wysyłka DPD · punkty DPD Pickup i kurier",
+            "link": "/pages/dostawa-i-platnosci"
           }
         },
         "announcement-bar-1": {
