@@ -1480,6 +1480,13 @@
       },
       {
         "type": "text",
+        "id": "kng_shipping_rate_inpost",
+        "label": "Koszt dostawy – Paczkomat InPost (PLN)",
+        "info": "Np. 10.99. Puste pole wyłącza tę opcję.",
+        "default": "10.99"
+      },
+      {
+        "type": "text",
         "id": "kng_shipping_rate_locker",
         "label": "Koszt dostawy – DPD Pickup (PLN)",
         "info": "Np. 10.99. Musi zgadzać się ze stawką w Ustawieniach → Wysyłka i dostawa.",

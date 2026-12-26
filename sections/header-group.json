@@ -17,7 +17,7 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Wysyłka DPD · punkty DPD Pickup i kurier",
+            "text": "Wysyłka InPost i DPD · Paczkomaty, punkty DPD Pickup i kurier",
             "link": "/pages/dostawa-i-platnosci"
           }
         },
