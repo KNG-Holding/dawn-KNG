@@ -74,3 +74,23 @@
 .collection-model-pair__link:hover {
   background: rgba(var(--color-button), 0.06);
 }
+
+/* Karta produktu – „Podobne dostępne produkty” przy wyprzedanym produkcie */
+.similar-available {
+  margin: 2rem 0 1rem;
+  padding: 1.6rem;
+  border-radius: var(--text-boxes-radius);
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.similar-available__heading {
+  margin: 0 0 1.2rem;
+}
+
+.similar-available__grid {
+  margin-bottom: 1.2rem;
+}
+
+.similar-available__more {
+  font-weight: var(--font-body-weight-bold);
+}

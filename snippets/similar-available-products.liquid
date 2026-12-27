@@ -1,0 +1,104 @@
+{% comment %}
+  „Podobne dostępne produkty” na stronie wyprzedanego produktu.
+  Źródło: kolekcja modelu (etui-<model> / szkla-<model>, z tagu „model: …”),
+  a gdy jej nie ma – pierwsza kolekcja produktu. Najpierw marki premium,
+  potem reszta; maks. 8, bez bieżącego i bez niedostępnych.
+
+  Accepts:
+  - product: {Object} bieżący produkt
+
+  Usage:
+  {% render 'similar-available-products', product: product %}
+{% endcomment %}
+{%- liquid
+  assign kng_limit = 8
+  assign kng_found = false
+  assign kng_model = ''
+  for kng_tag in product.tags
+    assign kng_tag_down = kng_tag | downcase | strip
+    assign kng_tag_start = kng_tag_down | slice: 0, 6
+    if kng_tag_start == 'model:'
+      assign kng_model = kng_tag | split: ':' | last | strip
+      break
+    endif
+  endfor
+
+  assign kng_prefix = ''
+  if product.type == 'Etui na telefon'
+    assign kng_prefix = 'etui-'
+  elsif product.type == 'Szkła i folie ochronne'
+    assign kng_prefix = 'szkla-'
+  endif
+
+  if kng_model != blank and kng_prefix != blank
+    assign kng_handle = kng_model | handleize | prepend: kng_prefix
+    assign kng_candidate = collections[kng_handle]
+    if kng_candidate.handle == kng_handle and kng_candidate.products_count > 1
+      assign kng_source = kng_candidate
+      assign kng_found = true
+    endif
+  endif
+
+  unless kng_found
+    assign kng_skip = 'all,frontpage,nowosci,bestsellery' | split: ','
+    for kng_collection in product.collections
+      if kng_skip contains kng_collection.handle or kng_collection.products_count < 2
+        continue
+      endif
+      assign kng_source = kng_collection
+      assign kng_found = true
+      break
+    endfor
+  endunless
+
+  assign kng_premium = 'apple,samsung,spigen,uag,3mk,tech-protect,guess,bmw,mercedes,audi,puro,sbs,cuktech,baseus' | split: ','
+  assign kng_count = 0
+-%}
+{%- if kng_found -%}
+  {%- capture kng_items -%}
+    {%- for kng_pass in (1..2) -%}
+      {%- for kng_item in kng_source.products limit: 50 -%}
+        {%- if kng_count >= kng_limit -%}{%- break -%}{%- endif -%}
+        {%- if kng_item.id == product.id or kng_item.available == false -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign kng_vendor = kng_item.vendor | downcase
+          assign kng_is_premium = false
+          for kng_brand in kng_premium
+            if kng_vendor contains kng_brand
+              assign kng_is_premium = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if kng_pass == 1 and kng_is_premium == false -%}{%- continue -%}{%- endif -%}
+        {%- if kng_pass == 2 and kng_is_premium -%}{%- continue -%}{%- endif -%}
+        {%- assign kng_count = kng_count | plus: 1 -%}
+        <li class="grid__item">
+          {%- render 'card-product',
+            card_product: kng_item,
+            media_aspect_ratio: 'square',
+            show_secondary_image: false,
+            show_vendor: true,
+            show_rating: false,
+            lazy_load: true,
+            skip_styles: true,
+            product_view_context: 'recommendation'
+          -%}
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if kng_count > 0 -%}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    <div class="similar-available">
+      <h2 class="similar-available__heading h4">Podobne dostępne produkty</h2>
+      <ul class="grid product-grid grid--2-col-tablet-down grid--2-col-desktop similar-available__grid" role="list">
+        {{ kng_items }}
+      </ul>
+      <a href="{{ kng_source.url }}" class="similar-available__more link underlined-link">
+        Zobacz wszystkie: {{ kng_source.title | escape }}
+      </a>
+    </div>
+  {%- endif -%}
+{%- endif -%}
