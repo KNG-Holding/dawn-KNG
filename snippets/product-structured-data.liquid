@@ -12,6 +12,7 @@
 {% endcomment %}
 {%- liquid
   assign kng_currency = cart.currency.iso_code
+  assign kng_rate_inpost = settings.kng_shipping_rate_inpost | replace: ',', '.' | strip
   assign kng_rate_locker = settings.kng_shipping_rate_locker | replace: ',', '.' | strip
   assign kng_rate_courier = settings.kng_shipping_rate_courier | replace: ',', '.' | strip
   assign kng_free_from = settings.kng_free_shipping_threshold | default: 200
@@ -73,15 +74,20 @@
           "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
           "itemCondition": "https://schema.org/NewCondition",
           "shippingDetails": [
-            {%- for kng_option in (1..2) -%}
+            {%- assign kng_printed = 0 -%}
+            {%- for kng_option in (1..3) -%}
               {%- liquid
-                if kng_option == 1
-                  assign kng_option_rate = kng_rate_locker
-                  assign kng_option_label = 'DPD Pickup'
-                else
-                  assign kng_option_rate = kng_rate_courier
-                  assign kng_option_label = 'DPD Kurier'
-                endif
+                case kng_option
+                  when 1
+                    assign kng_option_rate = kng_rate_inpost
+                    assign kng_option_label = 'Paczkomat InPost'
+                  when 2
+                    assign kng_option_rate = kng_rate_locker
+                    assign kng_option_label = 'DPD Pickup'
+                  else
+                    assign kng_option_rate = kng_rate_courier
+                    assign kng_option_label = 'DPD Kurier'
+                endcase
                 assign kng_option_enabled = false
                 if kng_option_rate != blank
                   assign kng_option_enabled = true
@@ -91,7 +97,7 @@
                 endif
               -%}
               {%- if kng_option_enabled -%}
-                {%- if kng_option == 2 and kng_rate_locker != blank %},{% endif %}
+                {%- if kng_printed > 0 %},{% endif %}{%- assign kng_printed = kng_printed | plus: 1 -%}
                 {
                   "@type": "OfferShippingDetails",
                   "shippingLabel": {{ kng_option_label | json }},

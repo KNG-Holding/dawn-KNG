@@ -514,6 +514,9 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                  {%- unless product.available -%}
+                    {%- render 'similar-available-products', product: product -%}
+                  {%- endunless -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
